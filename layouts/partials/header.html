@@ -1,0 +1,8 @@
+<a href="{{ "" | relURL }}" class="title">Chang Cui <span lang="zh">崔唱</span></a>
+{{ if not .IsHome }}
+<nav aria-label="Main">
+  {{ range .Site.Menus.main }}
+    <a href="{{ .URL }}"{{ if or (eq $ .Page) (eq $.CurrentSection .Page) }} aria-current="true"{{ end }}>{{ .Name }}</a>
+  {{ end }}
+</nav>
+{{ end }}

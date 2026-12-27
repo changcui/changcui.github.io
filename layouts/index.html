@@ -1,5 +1,57 @@
 {{ define "title" }}{{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-{{ .Content }}
+<div class="intro">
+  <h1>Hi, I’m Chang
+    <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="20" cy="20" r="18"/>
+      <g transform="rotate(32 20 20)" stroke="#c56b52">
+        <path d="M8 7 Q21 20 8 33 M32 7 Q19 20 32 33"/>
+        <path d="M8 11l4-2m-1 7 4-2m-2 6h3m-5 4 4 2m-7 3 4 2M28 9l4 2m-7 3 4 2m-5 4h3m-2 6 4-2m-1 7 4-2"/>
+      </g>
+    </svg>
+  </h1>
+  {{ .Content }}
+  <div class="social">
+    {{ range slice (dict "name" "GitHub" "url" "https://github.com/changcui") (dict "name" "LinkedIn" "url" "https://www.linkedin.com/in/chang-cui-39b91223b") }}
+      <a href="{{ .url }}">{{ .name }}
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 13 13 3M4 3h9v9"/>
+        </svg>
+      </a>
+    {{ end }}
+  </div>
+</div>
+
+{{ with first 3 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+<section class="recent">
+  <div class="section-heading">
+    <h2>Writing</h2>
+    <a href="{{ relref $ "/blog" }}" aria-label="View all posts">View all <span aria-hidden="true">→</span></a>
+  </div>
+  {{ range . }}
+    {{ partial "entry.html" . }}
+  {{ end }}
+</section>
+{{ end }}
+
+{{ with .Site.GetPage "/photos" }}
+<section class="recent">
+  <div class="section-heading">
+    <h2>Photography</h2>
+    <a href="{{ .RelPermalink }}" aria-label="View all photos">View all <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="snapshots">
+    {{ $gallery := . }}
+    {{ range first 3 .Params.photos }}
+      {{ $alt := .alt }}
+      {{ with $gallery.Resources.GetMatch .src }}
+        {{ $thumb := .Fill "600x600 Center webp q85" }}
+        <a class="photo-link" href="{{ .RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" width="600" height="600" alt="{{ $alt }}"></a>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ partial "lightbox.html" . }}
+{{ end }}
 {{ end }}

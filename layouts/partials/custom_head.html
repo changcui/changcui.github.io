@@ -1,7 +1,74 @@
 <style>
+  :root {
+    --width: 640px;
+    --font-main: system-ui, sans-serif;
+    --font-secondary: var(--font-main);
+    --background-color: #fafaf8;
+    --heading-color: #202520;
+    --text-color: #3c413e;
+    --link-color: #30654f;
+    --visited-color: var(--link-color);
+    --muted: #686f69;
+    --line: #dcded8;
+  }
   @media (prefers-color-scheme: dark) {
     :root {
-      --background-color: #1c1c1c;
+      --background-color: #1c1e1c;
+      --heading-color: #f3f3ec;
+      --text-color: #ced2cc;
+      --link-color: #a3cfb8;
+      --muted: #abb1a9;
+      --line: #393e39;
     }
+  }
+  body { padding: clamp(28px, 6vw, 60px) 22px 0; }
+  header, nav, .section-heading, .entry {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header { margin-bottom: clamp(40px, 8vw, 68px); }
+  .title { font-size: 19px; font-weight: 650; letter-spacing: -.035em; color: var(--heading-color); }
+  .title span { margin-left: 5px; letter-spacing: .08em; font: 400 17px "Kaiti SC", STKaiti, KaiTi, "Songti SC", SimSun, serif; color: var(--muted); }
+  nav { gap: clamp(14px, 4vw, 28px); }
+  nav a { margin: 0; color: var(--text-color); font-size: 15px; }
+  a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  main { line-height: 1.7; }
+  main h1 {
+    font: 400 clamp(36px, 6vw, 46px)/1.15 Georgia, serif;
+    letter-spacing: -.045em;
+    margin: 0 0 22px;
+  }
+  .intro h1 svg { width: .73em; vertical-align: -.015em; margin-left: .08em; }
+  .intro p { margin: 14px 0; text-wrap: pretty; }
+  .social { display: flex; gap: 22px; margin-top: 22px; font-size: 15px; font-weight: 500; }
+  .recent { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .recent h2 { font-size: 19px; letter-spacing: -.025em; margin: 0; font-weight: 600; }
+  .entry { margin-top: 14px; color: var(--text-color); }
+  .entry:hover { text-decoration: none; }
+  .entry:hover span { color: var(--link-color); text-decoration: underline; }
+  main time, .section-heading a { font: 14px var(--font-main); }
+  main time { color: var(--muted); white-space: nowrap; }
+  .snapshots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 2vw, 14px); margin-top: 18px; }
+  .social a { display: inline-flex; align-items: center; gap: 5px; }
+  .section-heading a span { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .section-heading a span { transition: transform 160ms ease; }
+    .section-heading a:is(:hover, :focus-visible) span { transform: translateX(3px); }
+  }
+  nav [aria-current] { color: var(--link-color); text-decoration: underline; }
+  .archive .entry { border-top: 1px solid var(--line); padding-top: 16px; }
+  article h1 { font-size: clamp(30px, 5vw, 38px); margin-bottom: 10px; }
+  article h2 { font-size: 1.3rem; margin-top: 2em; }
+  article p { line-height: 1.9; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    margin-top: 44px;
+    padding: 20px 0 36px;
+    font-size: 13px;
+    color: var(--muted);
   }
 </style>
